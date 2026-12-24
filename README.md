@@ -34,7 +34,8 @@ through its pages, with a sentence about each. Below it come the film, a closer 
 (pets, Claude, music, rules, control centre, inside), all the screens, and how to build one.
 
 There is nothing to install and nothing to build. It is plain HTML, CSS and JavaScript, without
-libraries, trackers, cookies or requests to anybody else.
+libraries, cookies or requests to other sites. On Vercel, the main page counts visits with Vercel Web
+Analytics, which uses no cookies; anywhere else that one line does nothing.
 
 ## Look at it
 
