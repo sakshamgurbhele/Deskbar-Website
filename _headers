@@ -1,0 +1,32 @@
+# For hosts that read this file (Netlify, Cloudflare Pages). Others can be told the same in their own settings.
+# Every file matches one caching rule only: some hosts join two into one line.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(self), gyroscope=(self), camera=(), microphone=(), geolocation=(), payment=()
+
+/assets/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/assets/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/assets/shots/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/control/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/audio/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/assets/film/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets/*.ttf
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/assets/*.wasm
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800

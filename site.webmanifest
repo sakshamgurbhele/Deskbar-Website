@@ -1,0 +1,13 @@
+{
+  "name": "Deskbar",
+  "short_name": "Deskbar",
+  "description": "A small screen with a life of its own.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#eaf3fb",
+  "theme_color": "#1d62b5",
+  "icons": [
+    { "src": "assets/icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

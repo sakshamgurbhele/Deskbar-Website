@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Deskbar: a small screen with a life of its own</title>
+<meta name="description" content="A little display for your desk that looks after itself: today's real sky, your next meeting, live scores, planes overhead, the song that's playing, a light for Claude Code, and a cat. Open source, no app, no account.">
+<meta name="theme-color" content="#1d62b5">
+<meta name="color-scheme" content="light">
+<!-- address: tools/address.mjs puts the site's own address into the lines below -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deskbar">
+<meta property="og:title" content="Deskbar: a small screen with a life of its own">
+<meta property="og:description" content="A little display for your desk that looks after itself. Weather, meetings, scores, planes, music, a light for Claude Code, and a cat.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deskbar at night among the hills: its screen shows the time, and a ginger cat sleeps on top of it">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /address -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/first.js"></script>
+<script defer src="assets/js/twin.js"></script>
+<script defer src="assets/js/stage.js"></script>
+<script defer src="assets/js/shots.js"></script>
+<script defer src="assets/js/site.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Deskbar","description":"Firmware that turns a small ESP32-S3 touch display into a desk companion that looks after itself.","programmingLanguage":"C","runtimePlatform":"ESP32-S3, ESP-IDF 5.4","codeRepository":"https://github.com/sakshamgurbhele/ESP32-Deskbar","license":"https://opensource.org/license/mit"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top" id="nav">
+  <div class="strip">
+    <a class="logo" href="#top" aria-label="Deskbar, back to the top">
+      <svg viewBox="0 0 44 26" width="44" height="26" aria-hidden="true"><path d="M26.5 8.2 28 1.6a.7.7 0 0 1 1.2-.3l4 4.4h1.6l4-4.4a.7.7 0 0 1 1.2.3l1.5 6.6z" fill="#f29a45"/><rect x="1" y="7" width="42" height="18" rx="4" fill="#4a8cf6"/><rect x="3.2" y="9.2" width="37.6" height="13.6" rx="2" fill="#080b12"/><circle cx="31" cy="15.4" r="1.7" fill="#fff"/><circle cx="37" cy="15.4" r="1.7" fill="#fff"/><path d="M7 13h9M7 16h13M7 19h6" stroke="#7fb0ff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Deskbar</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="vh">Menu</span><i></i><i></i></button>
+    <nav id="menu" aria-label="On this page">
+      <a href="#film">Film</a>
+      <a href="#pets">Pets</a>
+      <a href="#claude">Claude</a>
+      <a href="#control">Control centre</a>
+      <a href="#build">Build one</a>
+      <a class="out" href="https://github.com/sakshamgurbhele/ESP32-Deskbar" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- == the show: the bar with your own time on it, and a finger that swipes through its pages == -->
+<section class="hero first" id="top" aria-labelledby="hero-title">
+  <div class="view" data-stage="hero"></div>
+  <canvas class="party" aria-hidden="true"></canvas>
+  <div class="wrap hero-text">
+    <h1 id="hero-title">A small screen <br>with a life of its own</h1>
+    <div class="hero-side">
+      <p>Deskbar sits on your desk and looks after itself: your day, your music, your team and what Claude is up to. A cat lives in it.</p>
+      <div class="actions">
+        <a class="btn white" href="#film" data-play-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg>Watch the film</a>
+        <a class="btn clear" href="demo/">Try the controls</a>
+      </div>
+    </div>
+  </div>
+  <div class="slot" data-slot><div class="bar"><div class="pane"><img src="assets/shots/home.webp" alt="" width="1280" height="344" loading="lazy"></div></div></div>
+  <div class="show">
+    <ol class="steps">
+      <li class="on" data-for="7.5" data-page="home" data-name="Home"><b>The time, the weather, a cat</b><p>Home shows the sky outside: sun, clouds, rain or snow, day and night.<span class="js-only"> This one is live, so go ahead and swipe it.</span></p><img src="assets/shots/sunrise.webp" alt="Home page at sunrise: the time, the date, the weather and a cat on the hills" width="1280" height="344" loading="lazy"></li>
+      <li data-for="6" data-page="calendar" data-name="Calendar"><b>Ten minutes’ warning</b><p>Your day, from Google Calendar. Shortly before something starts, this page comes up by itself.</p><img src="assets/shots/calendar.webp" alt="Calendar page with four events" width="1280" height="344" loading="lazy"></li>
+      <li data-for="6" data-page="weather" data-name="Weather"><b>Take the umbrella</b><p>The next three days, sunrise and sunset, and how likely it is to rain in the next three hours.</p><img src="assets/shots/weather.webp" alt="Weather page with three days ahead" width="1280" height="344" loading="lazy"></li>
+      <li data-for="9.5" data-page="claude" data-name="Claude"><b>Claude is on it</b><p>The lamp is amber while Claude Code works on your laptop, red when it needs you and green when it’s done.</p><img src="assets/shots/working.webp" alt="Claude page: Working, running code" width="1280" height="344" loading="lazy"></li>
+      <li data-for="8" data-page="focus" data-name="Focus"><b>Twenty-five minutes, please</b><p>Lay the bar on its face and the timer starts. Pick it up and it waits for you.</p><img src="assets/shots/focus.webp" alt="Focus page with the time left and a cat walking along the progress line" width="1280" height="344" loading="lazy"></li>
+      <li data-for="8" data-page="football" data-name="Football"><b>Goal!</b><p>Crests, the live score and the table. A goal pops up whatever page you’re on, and the cat is as happy as you are.</p><img src="assets/shots/goal.webp" alt="A goal pops up with confetti and a jumping cat" width="1280" height="344" loading="lazy"></li>
+      <li data-for="7" data-page="planes" data-name="Planes"><b>What was that?</b><p>The planes near you right now: where they come from, where they’re going and which way to look.</p><img src="assets/shots/planes.webp" alt="Planes page with a radar and a flight from Lisbon to Amsterdam" width="1280" height="344" loading="lazy"></li>
+      <li data-for="7" data-page="music" data-name="Music"><b>Your song, with its cover</b><p>What your Google Home speaker is playing. Pause it, skip it or turn it down from your desk.</p><img src="assets/shots/music.webp" alt="Music page with an album cover, the song and the buttons" width="1280" height="344" loading="lazy"></li>
+      <li data-for="8" data-page="night" data-name="Night"><b>Good night</b><p>At eleven the cat falls asleep next to Claude’s creature, under the moon. Touch the screen and it’s back on Home.</p><img src="assets/shots/night.webp" alt="The sleep screen: a cat and Claude’s creature asleep under the moon" width="1280" height="344" loading="lazy"></li>
+    </ol>
+    <div class="day-line">
+      <button type="button" class="hold" aria-label="Pause"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+      <div class="stops" role="group" aria-label="The bar’s pages"></div>
+    </div>
+  </div>
+  <p class="vh">The bar in the picture is live. Swipe its screen with the mouse or a finger to change page, touch the cat, or drag the sun across the sky.</p>
+</section>
+
+<!-- == the film ======================================================================= -->
+<section class="film" id="film" aria-labelledby="film-title">
+  <h2 class="vh" id="film-title">The whole thing in fifteen seconds</h2>
+  <figure class="screen">
+    <video id="movie" muted loop playsinline preload="none" width="1920" height="1080" poster="assets/film/poster.webp" aria-describedby="film-text">
+      <source src="assets/film/deskbar-1080-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L123.B0, mp4a.40.2"' media="(min-width: 900px)">
+      <source src="assets/film/deskbar-1080.mp4" type="video/mp4" media="(min-width: 900px)">
+      <source src="assets/film/deskbar-720-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.B0, mp4a.40.2"'>
+      <source src="assets/film/deskbar-720.mp4" type="video/mp4">
+    </video>
+    <div class="film-ui">
+      <button type="button" class="round" id="movie-play" aria-label="Play the film"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+      <button type="button" class="pill" id="movie-sound" aria-pressed="false">Sound on</button>
+      <span class="film-line" aria-hidden="true"><i></i></span>
+      <button type="button" class="round" id="movie-full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2.2H6.2V9zm11-5h5v5h-2.2V6.2H15zM4 15h2.2v2.8H9V20H4zm13.8 0H20v5h-5v-2.2h2.8z"/></svg></button>
+    </div>
+  </figure>
+  <p class="aside" id="film-text">Fifteen seconds. Every screen in them is drawn by the bar’s own program, and the tune is made for it.</p>
+</section>
+
+<!-- == a closer look: one screen, six tabs ================================================= -->
+<section class="more" id="more" aria-labelledby="more-title">
+  <h2 class="vh" id="more-title">A closer look</h2>
+  <div class="tabs-at"><div class="tabs" role="tablist" aria-label="A closer look"><i aria-hidden="true"></i>
+    <button type="button" role="tab" id="tab-pets" aria-controls="pets" aria-selected="true">Pets</button>
+    <button type="button" role="tab" id="tab-claude" aria-controls="claude" aria-selected="false" tabindex="-1">Claude</button>
+    <button type="button" role="tab" id="tab-music" aria-controls="music" aria-selected="false" tabindex="-1">Music</button>
+    <button type="button" role="tab" id="tab-rules" aria-controls="rules" aria-selected="false" tabindex="-1">Rules</button>
+    <button type="button" role="tab" id="tab-control" aria-controls="control" aria-selected="false" tabindex="-1">Control centre</button>
+    <button type="button" role="tab" id="tab-inside" aria-controls="inside" aria-selected="false" tabindex="-1">Inside</button>
+  </div></div>
+  <div class="panels">
+
+    <div class="panel pets on" id="pets" role="tabpanel" aria-labelledby="tab-pets">
+      <div class="wrap panel-in">
+        <div class="words">
+          <h2>Who moves in?</h2>
+          <p class="lead">A cat, a dog, a fox or a rabbit, in twenty coats altogether. They wander, wash, nap and hunt by themselves. Nobody ever needs feeding.</p>
+          <div class="choices">
+            <fieldset><legend>Its coat</legend><div class="coats" role="radiogroup" aria-label="Coat"></div></fieldset>
+            <fieldset><legend>Where it lives</legend><div class="places" role="radiogroup" aria-label="Place"></div></fieldset>
+          </div>
+        </div>
+        <div class="thing">
+          <div class="bar plain"><div class="pane"><img src="assets/shots/fox.webp" alt="" width="1280" height="344" loading="lazy"></div></div>
+          <div class="seesaw"><div class="four" role="radiogroup" aria-label="Pet"></div><div class="tilt-bar" id="tilt-bar"></div></div>
+          <div class="tilt">
+            <p>It feels the desk move. Turn it, or:</p>
+            <div class="actions">
+              <button type="button" class="btn small" data-tilt="-1">Tilt left</button>
+              <button type="button" class="btn small" data-tilt="1">Tilt right</button>
+              <button type="button" class="btn small" data-tilt="shake">Shake</button>
+              <button type="button" class="btn small" data-tilt="knock">Knock</button>
+              <button type="button" class="btn small" data-tilt="phone" hidden>Tilt my phone</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel claude dark" id="claude" role="tabpanel" aria-labelledby="tab-claude">
+      <div class="view" data-stage="claude"></div>
+      <div class="wrap panel-in">
+        <div class="words">
+          <h2>You’ll know when Claude needs you</h2>
+          <p class="lead">Start a job in Claude Code, turn round, make coffee. The lamp on your desk says how it’s going.</p>
+          <div class="lamps" role="radiogroup" aria-label="What Claude is doing">
+            <button type="button" role="radio" aria-checked="true" data-lamp="work">Working</button>
+            <button type="button" role="radio" aria-checked="false" data-lamp="ask">Needs you</button>
+            <button type="button" role="radio" aria-checked="false" data-lamp="done">Done</button>
+            <button type="button" role="radio" aria-checked="false" data-lamp="limit">Limit</button>
+            <button type="button" role="radio" aria-checked="false" data-lamp="idle">Resting</button>
+          </div>
+          <p class="lamp-text" aria-live="polite"></p>
+        </div>
+        <div class="thing"><div class="bar plain"><div class="pane"><img src="assets/shots/working.webp" alt="" width="1280" height="344" loading="lazy"></div></div><div class="slot" data-slot></div></div>
+      </div>
+    </div>
+
+    <div class="panel music dark" id="music" role="tabpanel" aria-labelledby="tab-music">
+      <canvas class="bands" aria-hidden="true"></canvas>
+      <div class="wrap panel-in">
+        <div class="words">
+          <h2>It hears the music</h2>
+          <p class="lead">Two microphones listen to the room, and the picture moves with it. Nothing is recorded and nothing is sent.<span class="js-only"> Press play: this page has a tune, and the bar really listens to it.</span></p>
+          <div class="actions">
+            <button type="button" class="btn white" id="tune"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg><span>Play the tune</span></button>
+            <div class="seg" role="radiogroup" aria-label="Picture"><button type="button" role="radio" aria-checked="true" data-visual="0">Bars</button><button type="button" role="radio" aria-checked="false" data-visual="1">Wave</button><button type="button" role="radio" aria-checked="false" data-visual="2">Lights</button></div>
+          </div>
+        </div>
+        <div class="thing"><div class="bar plain"><div class="pane"><img src="assets/shots/music.webp" alt="" width="1280" height="344" loading="lazy"></div></div><div id="music-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="panel rules" id="rules" role="tabpanel" aria-labelledby="tab-rules">
+      <div class="wrap panel-in">
+        <div class="words">
+          <h2>It changes page when it should</h2>
+          <p class="lead">And stays put when it shouldn’t.<span class="js-only"> These buttons run the bar’s real program.</span></p>
+          <div class="events" role="group" aria-label="What happens"></div>
+        </div>
+        <div class="thing">
+          <div class="bar plain"><div class="pane"><img src="assets/shots/soon.webp" alt="" width="1280" height="344" loading="lazy"></div></div>
+          <div id="rules-bar"></div>
+          <p class="says" aria-live="polite">Swipe to a page and it stays there, until one of these happens.</p>
+          <p class="aside">Don’t like one of them? Each can be switched off in the control centre.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel control dark" id="control" role="tabpanel" aria-labelledby="tab-control">
+      <div class="wrap panel-in">
+        <div class="words">
+          <h2>Make it yours</h2>
+          <p class="lead">Open deskbar.local in any browser at home and scan the code on the bar once. The bar serves the page itself, so there’s no app to install.</p>
+          <dl class="can">
+            <div><dt>Pages</dt><dd>Your order, without the ones you never look at.</dd></div>
+            <div><dt>Pet</dt><dd>Who lives there, its coat, its name, its landscape.</dd></div>
+            <div><dt>Night</dt><dd>Bedtime and morning, and how bright it is at each.</dd></div>
+            <div><dt>Rules</dt><dd>What may change the page by itself, and for how long.</dd></div>
+            <div><dt>Now</dt><dd>Change page, skip a song, start the timer from the sofa.</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn white" href="demo/">Try it here</a>
+            <a class="btn clear" href="http://deskbar.local" rel="noopener">Open my own bar</a>
+          </div>
+          <p class="hint">Your own bar opens when you’re on the same Wi-Fi.</p>
+        </div>
+        <div class="thing devices">
+          <img class="laptop" src="assets/control/laptop-pages.webp" alt="The control centre on a laptop: the pages in their order, each with a live picture" width="1920" height="1200" loading="lazy">
+          <div class="phone"><img src="assets/control/phone-now.webp" alt="The control centre on a phone: a live copy of the bar and buttons for every page" width="780" height="1688" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel inside" id="inside" role="tabpanel" aria-labelledby="tab-inside">
+      <div class="view" data-stage="inside"></div>
+      <div class="wrap panel-in">
+        <div class="words">
+          <h2>Ten centimetres of computer</h2>
+          <p class="lead">The hardware is a ready-made board from Waveshare. Everything you see on it is this project, one small program written in C.</p>
+          <div class="actions"><button type="button" class="btn small" id="apart">Put it together</button></div>
+        </div>
+        <div class="thing"><div class="slot" data-slot></div></div>
+      </div>
+      <ul class="labels">
+        <li data-part="glass"><b>Touch glass</b><span>swipe, tap, hold</span></li>
+        <li data-part="panel"><b>640 × 172 pixels</b><span>drawn 24 times a second</span></li>
+        <li data-part="case"><b>98.5 × 34.8 mm</b><span>31.8 mm deep with the battery</span></li>
+        <li data-part="board"><b>ESP32-S3</b><span>two cores, Wi-Fi, two microphones, a motion sensor and a clock</span></li>
+        <li data-part="cell"><b>18650 battery</b><span>to carry it around</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- == every screen =================================================================================== -->
+<section class="wall" id="screens" aria-labelledby="wall-title">
+  <div class="wrap wall-head">
+    <h2 id="wall-title">Everything it can show</h2>
+    <button type="button" class="btn small" id="see-all">See them large</button>
+  </div>
+  <div class="rows"></div>
+</section>
+
+<!-- == build one, and questions ========================================================================= -->
+<section class="build" id="build" aria-labelledby="build-title">
+  <div class="wrap build-in">
+    <div>
+      <h2 id="build-title">Build one this evening</h2>
+      <p class="lead">There’s nothing to solder. You need the board, a USB-C cable and a computer for the first half hour.</p>
+      <ol class="how">
+        <li><h3>Get the bar</h3><p>Order the <a href="https://www.waveshare.com/esp32-s3-touch-lcd-3.49.htm" rel="noopener">Waveshare ESP32-S3-Touch-LCD-3.49</a>. The one on this page is the version with the 18650 battery.</p></li>
+        <li><h3>Put Deskbar on it</h3><p>Install Espressif’s free <a href="https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32s3/get-started/" rel="noopener">ESP-IDF 5.4</a>, plug the bar in, then:</p>
+          <div class="code"><button type="button" class="copy">Copy</button><pre><code><span>git clone https://github.com/sakshamgurbhele/ESP32-Deskbar.git
+</span><span>cd ESP32-Deskbar/firmware
+</span><span>idf.py build flash</span></code></pre></div>
+          <p class="hint">The guide in the repository also shows how to save the maker’s own software first, so you can always go back.</p></li>
+        <li><h3>Give it your Wi-Fi</h3><p>Scan the code on the bar with your phone, then pick your network, your town and your team.</p></li>
+        <li><h3>Make it yours</h3><p>Hold a finger on the screen, choose Control centre and scan the code. Pick your pet.</p></li>
+      </ol>
+    </div>
+    <div id="questions">
+      <h2 id="faq-title">Questions</h2>
+      <div class="qa">
+        <details><summary>Does it need a server or an account?</summary><p>No, only Wi-Fi. The bar asks for everything itself: the weather from Open-Meteo every ten minutes, your events from Google Calendar, scores from ESPN twice a minute during a match, planes from adsb.fi while you look at them, and songs from your Google Home speaker.</p></details>
+        <details><summary>Does my computer have to be on?</summary><p>No. Only the Claude light needs the laptop, because that’s where Claude Code runs. Everything else carries on without it, and without your phone.</p></details>
+        <details><summary>Does it listen to me?</summary><p>The microphones only feed the moving picture on the Music page, and only while that page shows. The sound becomes fourteen numbers for the height of the bars and is gone. You can also switch the microphones off.</p></details>
+        <details><summary>What does my laptop tell it about Claude?</summary><p>One short line when something changes: the time, a number for the chat, what Claude is doing, how much of your limits is left and the project’s folder. What you write and what Claude writes isn’t in it. The line goes straight to the bar over your own Wi-Fi, scrambled with a key only the two of them have. It works with Claude Code, in the desktop app or the terminal.</p></details>
+        <details><summary>What if I don’t have a Google Home?</summary><p>Then the Music page moves to whatever plays in the room, from any speaker. Covers, song names and the buttons need a Google Home or another speaker with Google Cast.</p></details>
+        <details><summary>Which calendars and which teams?</summary><p>Google Calendar, through the private link every calendar there has. You paste it once. It’s kept on the bar and only ever sent to Google. And any team ESPN has scores for, in every competition it plays in.</p></details>
+        <details><summary>What if the Wi-Fi goes?</summary><p>The clock carries on from its own chip, the pet doesn’t notice, and everything else stays as it last was until the bar can ask again.</p></details>
+        <details><summary>How long does the battery last?</summary><p>That hasn’t been measured properly yet. It’s meant to stay plugged in. The battery is there so you can pick it up and carry it around.</p></details>
+        <details><summary>May I change it?</summary><p>Please do. The code is on <a href="https://github.com/sakshamgurbhele/ESP32-Deskbar" rel="noopener">GitHub</a> under the MIT licence, with tests and a copy of the bar that runs in your browser.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- == good night =============================================================================================== -->
+<footer class="end" aria-labelledby="end-title">
+  <div class="wrap end-in">
+    <div>
+      <h2 id="end-title">Good night</h2>
+      <div class="actions">
+        <a class="btn white" href="https://github.com/sakshamgurbhele/ESP32-Deskbar" rel="noopener">Get the code</a>
+        <a class="btn clear" href="#top">Back to the top</a>
+      </div>
+    </div>
+    <div class="end-bar" id="end-bar"><noscript><div class="bar"><div class="pane"><img src="assets/shots/night.webp" alt="" width="1280" height="344"></div></div></noscript></div>
+    <p class="fine">Deskbar is a hobby project. It isn’t connected with Anthropic, Google, Waveshare, ESPN or any football club. The meetings, songs, flights and teams on this page are made up. Weather data comes from <a href="https://open-meteo.com" rel="noopener">Open-Meteo.com</a>, planes from <a href="https://adsb.fi" rel="noopener">adsb.fi</a>. The letters are <a href="assets/OFL.txt">Montserrat</a>.</p>
+  </div>
+</footer>
+
+<dialog class="big" aria-label="A screen, large">
+  <figure><img src="assets/shots/home.webp" alt="" width="1280" height="344" loading="lazy"><figcaption><b></b> <span></span></figcaption></figure>
+  <button type="button" class="round" data-go="-1" aria-label="The one before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 5.3 8 12l6.7 6.7 1.5-1.5L11 12l5.2-5.2z"/></svg></button>
+  <button type="button" class="round" data-go="1" aria-label="The next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 18.7 16 12 9.3 5.3 7.8 6.8 13 12l-5.2 5.2z"/></svg></button>
+  <button type="button" class="round" data-go="0" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button>
+</dialog>
+</body>
+</html>
